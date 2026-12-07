@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTS Universe — Фан-портал ARMY</title>
+  <style>
+    :root {
+      --bg: #0b0614;
+      --card: #160e26;
+      --card-hover: #1f1436;
+      --purple: #9333ea;
+      --purple-light: #c084fc;
+      --pink: #ec4899;
+      --text: #f8fafc;
+      --muted: #a1a1aa;
+      --border: #2e1d4d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #27104e 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(147, 51, 234, 0.2);
+      border: 1px solid var(--purple);
+      color: var(--purple-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #e879f9, #a855f7, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    header p {
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 20px;
+      position: sticky;
+      top: 0;
+      background: rgba(11, 6, 20, 0.85);
+      backdrop-filter: blur(10px);
+      z-index: 10;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--purple);
+      border-color: var(--purple-light);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    /* Участники */
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .member-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .member-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--purple-light);
+      background: var(--card-hover);
+    }
+
+    .member-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .member-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--purple-light);
+    }
+
+    .member-emoji {
+      font-size: 1.6rem;
+    }
+
+    .member-real {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .member-role {
+      display: inline-block;
+      background: rgba(168, 85, 247, 0.15);
+      color: #d8b4fe;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+    }
+
+    .member-quote {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: #cbd5e1;
+      border-left: 2px solid var(--purple);
+      padding-left: 10px;
+    }
+
+    /* Альбомы */
+    .albums-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .album-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .album-year {
+      color: var(--pink);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .album-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 4px 0 8px;
+    }
+
+    .album-tracks {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Рандомайзер треков */
+    .song-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 24px;
+      text-align: center;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .song-result {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--purple-light);
+      margin: 20px 0 8px;
+    }
+
+    .song-album {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .primary-btn {
+      background: linear-gradient(90deg, var(--purple), var(--pink));
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .primary-btn:hover {
+      opacity: 0.92;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Викторина */
+    .quiz-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .quiz-q {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-opt {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 14px 18px;
+      border-radius: 12px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--purple-light);
+      background: var(--card-hover);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">방탄소년단 • BORAHÆ 💜</div>
+    <h1>BTS UNIVERSE</h1>
+    <p>Фан-сайт о семи артистах из Сеула, изменивших мировую музыкальную индустрию.</p>
+  </header>
+
+  <nav>
+    <button class="nav-btn active" onclick="showSection('members', this)">Участники</button>
+    <button class="nav-btn" onclick="showSection('albums', this)">Дискография</button>
+    <button class="nav-btn" onclick="showSection('song', this)">Трек дня</button>
+    <button class="nav-btn" onclick="showSection('quiz', this)">Тест ARMY</button>
+  </nav>
+
+  <div class="container">
+
+    <!-- 1. Участники -->
+    <section id="members" class="section active">
+      <h2>7 участников BTS</h2>
+      <div class="members-grid">
+        <div class="member-card">
+          <div class="member-header">
+            <span class="member-name">RM (Ким Намджун)</span>
+            <span class="member-emoji">🐨</span>
+          </div>
+          <div class="member-real">12 сентября 1994</div>
+          <div class="member-role">Лидер • Главный рэпер</div>
+          <p class="member-quote">«Пожалуйста, используйте меня, используйте BTS, чтобы полюбить себя».</p>
+        </div>
+
+        <div class="member-card">
+          <div class="member-header">
+            <span class="member-name">Jin (Ким Сокджин)</span>
+            <span class="member-emoji">🐹</span>
+          </div>
+          <div class="member-real">4 декабря 1992</div>
+          <div class="member-role">Вокалист • Вижуал</div>
+          <p class="member-quote">«Твоё присутствие может принести счастье. Я надеюсь, ты об этом помнишь».</p>
+        </div>
+
+        <div class="member-card">
+          <div class="member-header">
+            <span class="member-name">SUGA (Мин Юнги)</span>
+            <span class="member-emoji">🐱</span>
+          </div>
+          <div class="member-real">9 марта 1993</div>
+          <div class="member-role">Ведущий рэпер • Продюсер</div>
+          <p class="member-quote">«Мечта, пусть твоё начало будет скромным, но конец — великим».</p>
+        </div>
+
+        <div class="member-card">
+          <div class="member-header">
+            <span class="member-name">j-hope (Чон Хосок)</span>
+            <span class="member-emoji">🐿️</span>
+          </div>
+          <div class="member-real">18 февраля 1994</div>
+          <div class="member-role">Главный танцор • Рэпер</div>
+          <p class="member-quote">«Я ваша надежда, вы моя надежда, я — Джей-Хоуп!»</p>
+        </div>
+
+        <div class="member-card">
+          <div class="member-header">
+            <span class="member-name">Jimin (Пак Чимин)</span>
+            <span class="member-emoji">🐥</span>
+          </div>
+          <div class="member-real">13 октября 1995</div>
+          <div class="member-role">Главный танцор • Ведущий вокалист</div>
+          <p class="member-quote">«Никогда не сдавайся, даже если кажется, что путь слишком долгий».</p>
+        </div>
+
+        <div class="member-card">
+          <div class="member-header">
+            <span class="member-name">V (Ким Тэхён)</span>
+            <span class="member-emoji">🐻</span>
+          </div>
+          <div class="member-real">30 декабря 1995</div>
+          <div class="member-role">Вокалист • Вижуал</div>
+          <p class="member-quote">«Фиолетовый — последний цвет радуги. Это значит, что я буду доверять и любить тебя долго».</p>
+        </div>
+
+        <div class="member-card">
+          <div class="member-header">
+            <span class="member-name">Jung Kook (Чон Чонгук)</span>
